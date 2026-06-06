@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>README.md AI Generator — Craft Premium Repository Documentation</title>
+  <meta name="description" content="Generate, customize, and preview gorgeous, professional README.md files for your projects using Gemini AI. Scan your repository code files instantly.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Ambient Glows -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Header Section -->
+  <header class="app-header">
+    <div class="logo-container">
+      <div class="logo-icon">📝</div>
+      <div class="logo-text">
+        <h1>README <span class="accent-text">Generator</span></h1>
+        <span class="logo-subtitle">AI-Powered Documentation Architect</span>
+      </div>
+    </div>
+    
+    <div class="header-actions">
+      <button id="btn-theme-toggle" class="btn-icon" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+      </button>
+      <button id="btn-settings" class="btn-secondary" title="Configure API Key">
+        <span class="btn-icon-label">⚙️</span> API Settings
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="app-workspace">
+    <!-- Left Configuration Panel -->
+    <section class="panel-left card glass">
+      <div class="panel-header">
+        <h2>Configure Project</h2>
+        <div class="tab-buttons" id="config-tabs">
+          <button class="tab-btn active" data-tab="tab-manual" id="tab-btn-manual">📝 Form Entry</button>
+          <button class="tab-btn" data-tab="tab-ai" id="tab-btn-ai">🤖 AI Scanner</button>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <!-- Tab 1: Manual Form -->
+        <div class="tab-content active" id="tab-manual">
+          <form id="readme-manual-form" class="form-grid">
+            <div class="form-group">
+              <label for="input-project-name">Project Name <span class="required">*</span></label>
+              <input type="text" id="input-project-name" placeholder="e.g. TalentAI Chatbot" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="input-description">Short Description <span class="required">*</span></label>
+              <textarea id="input-description" rows="3" placeholder="Briefly describe what this project does, its goals, and target audience..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="input-tech-stack">Tech Stack (comma-separated)</label>
+              <input type="text" id="input-tech-stack" placeholder="e.g. Python, Streamlit, SQLite, Google Gemini API">
+            </div>
+
+            <div class="form-group">
+              <label for="input-features">Key Features (one per line)</label>
+              <textarea id="input-features" rows="3" placeholder="Dual Mode user switching&#10;Intent classification using keyword matching&#10;Live job board fetching from external APIs"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="input-installation">Installation Steps (one per line)</label>
+              <textarea id="input-installation" rows="3" placeholder="git clone https://github.com/user/project.git&#10;cd project&#10;pip install -r requirements.txt&#10;python app.py"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="input-usage">Usage Examples</label>
+              <textarea id="input-usage" rows="2" placeholder="Run 'streamlit run app.py' and open http://localhost:8501 in your browser."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="select-license">Project License</label>
+              <select id="select-license">
+                <option value="MIT">MIT License</option>
+                <option value="Apache-2.0">Apache 2.0 License</option>
+                <option value="GPL-3.0">GNU GPL v3</option>
+                <option value="BSD-3-Clause">BSD 3-Clause</option>
+                <option value="Unlicense">The Unlicense</option>
+                <option value="None">None / Proprietary</option>
+              </select>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 2: AI Scanner & Prompt -->
+        <div class="tab-content" id="tab-ai">
+          <div class="form-group">
+            <label for="input-custom-prompt">Add Custom AI Instructions (Optional)</label>
+            <textarea id="input-custom-prompt" rows="3" placeholder="Describe the style, additional sections, or formatting rules you want Gemini to follow... (e.g. 'Keep it highly technical, include detailed API schemas')"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Upload/Scan Code Files (For Context)</label>
+            <div class="upload-dropzone" id="file-dropzone">
+              <div class="dropzone-content">
+                <span class="dropzone-icon">📁</span>
+                <p>Drag & drop code files here, or <span class="highlight">browse</span></p>
+                <span class="dropzone-subtext">Upload files like package.json, requirements.txt, readme drafts, or main source files (TXT, JS, PY, JSON, etc. Max 5 files)</span>
+              </div>
+              <input type="file" id="input-file-uploader" multiple accept=".json,.txt,.py,.js,.html,.css,.cpp,.h,.sh,.md" class="hidden-input">
+            </div>
+            
+            <!-- Uploaded Files List -->
+            <div class="uploaded-files-container hidden" id="uploaded-files-list">
+              <div class="uploaded-files-header">
+                <span>Attached Files (<span id="file-count">0</span>)</span>
+                <button type="button" class="btn-text-danger" id="btn-clear-files">Clear All</button>
+              </div>
+              <ul class="file-list" id="file-list-items">
+                <!-- Template file item -->
+              </ul>
+            </div>
+          </div>
+
+          <div class="action-card hidden" id="analysis-summary-card">
+            <span class="card-icon">⚡</span>
+            <div class="card-info">
+              <h4>Project Scanned!</h4>
+              <p>Gemini successfully extracted project name, description, tech stack, and features from your files.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generate Button Box -->
+      <div class="panel-footer">
+        <button id="btn-generate" class="btn-primary" type="button">
+          <span class="btn-spinner hidden" id="generate-spinner"></span>
+          <span id="btn-generate-text">✨ Generate README.md</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Right Preview Panel -->
+    <section class="panel-right card glass">
+      <div class="panel-header">
+        <div class="preview-mode-selectors">
+          <button class="preview-tab active" data-view="view-preview" id="tab-btn-preview">👁️ Live Preview</button>
+          <button class="preview-tab" data-view="view-editor" id="tab-btn-editor">📝 Markdown Source</button>
+        </div>
+        
+        <div class="panel-actions">
+          <button id="btn-copy" class="btn-secondary" title="Copy to clipboard">
+            <span>📋</span> Copy
+          </button>
+          <button id="btn-download" class="btn-secondary" title="Download README.md file">
+            <span>📥</span> Download
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-body full-height">
+        <!-- Live Preview Output -->
+        <div class="view-content active" id="view-preview">
+          <div class="markdown-body" id="preview-output">
+            <div class="preview-placeholder">
+              <span class="placeholder-icon">📄</span>
+              <h3>No README Generated Yet</h3>
+              <p>Configure your project using the left panel and click <strong>Generate README.md</strong> to begin.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Raw Editor Source -->
+        <div class="view-content" id="view-editor">
+          <div class="editor-wrapper">
+            <textarea id="markdown-editor" spellcheck="false" placeholder="# Project Title..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Utilities Toolbar (Sidebar Drawer) -->
+  <aside class="quick-utilities card glass">
+    <div class="utility-header">
+      <h3>🛠️ Markdown Helpers</h3>
+    </div>
+    <div class="utility-body">
+      <div class="utility-group">
+        <h4>Badges Creator</h4>
+        <div class="badges-row">
+          <button class="btn-utility" data-insert="![Build Status](https://img.shields.io/github/actions/workflow/status/username/repo/ci.yml?branch=main)">🏗️ CI Build</button>
+          <button class="btn-utility" data-insert="![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)">📜 MIT</button>
+          <button class="btn-utility" data-insert="![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)">🤝 PRs Welcome</button>
+        </div>
+      </div>
+      
+      <div class="utility-group">
+        <h4>Alert Callouts</h4>
+        <div class="alerts-row">
+          <button class="btn-utility" data-insert="> [!NOTE]&#10;> Useful context or tips.">ℹ️ Note</button>
+          <button class="btn-utility" data-insert="> [!IMPORTANT]&#10;> Critical information to pay attention to.">⚠️ Important</button>
+          <button class="btn-utility" data-insert="> [!WARNING]&#10;> Warnings and caution statements.">🚨 Warning</button>
+        </div>
+      </div>
+
+      <div class="utility-group">
+        <h4>Layout Elements</h4>
+        <div class="layout-row">
+          <button class="btn-utility" data-insert="| Header 1 | Header 2 |&#10;| --- | --- |&#10;| Value 1 | Value 2 |">📊 Table</button>
+          <button class="btn-utility" data-insert="<details>&#10;<summary>Click to expand</summary>&#10;&#10;Collapsed code/text here...&#10;</details>">👁️ Collapsible</button>
+          <button class="btn-utility" data-insert="```javascript&#10;// code snippet here&#10;```">💻 Code Block</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Settings / API Key Modal -->
+  <div class="modal-overlay hidden" id="modal-settings">
+    <div class="modal card glass animate-scale">
+      <div class="modal-header">
+        <h3>🔧 API Settings</h3>
+        <button class="btn-close" id="btn-close-settings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          This generator requires a Google Gemini API Key. The key is stored safely on your local browser's storage and is only transmitted directly to your local backend server to perform requests.
+        </p>
+        <div class="form-group">
+          <label for="input-api-key">Gemini API Key</label>
+          <input type="password" id="input-api-key" placeholder="AIzaSy...">
+          <span class="help-text">Don't have a key? Get one from the <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a>.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btn-cancel-settings">Cancel</button>
+        <button class="btn-primary" id="btn-save-settings">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast hidden" id="toast-message">Copied to clipboard!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
